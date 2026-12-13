@@ -1,0 +1,12 @@
+# 275 Holbrook is no longer listed — keep its documents and drawings from being reachable by direct link.
+[[redirects]]
+  from = "/docs/275-*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/img/275-*"
+  to = "/404"
+  status = 404
+  force = true

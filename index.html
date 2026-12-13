@@ -6,74 +6,6 @@
 <title>Old Town Erie Properties — For Sale By Owner</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-#gate {
-  position: fixed; inset: 0; z-index: 9999;
-  background: #1A1A14;
-  display: flex; align-items: center; justify-content: center;
-}
-#gate-box {
-  text-align: center; padding: 3rem 2.5rem;
-  background: #26261E; border: 1px solid #4A4030;
-  border-radius: 6px; max-width: 360px; width: 90%;
-}
-#gate-box h2 {
-  font-family: 'Playfair Display', serif;
-  color: #F5F0E8; font-size: 1.4rem; margin-bottom: 0.5rem;
-}
-#gate-box p { color: #888070; font-size: 13px; margin-bottom: 1.5rem; }
-#gate-box input {
-  width: 100%; padding: 10px 14px; font-size: 14px;
-  background: #1A1A14; border: 1px solid #4A4030;
-  color: #F5F0E8; border-radius: 3px; margin-bottom: 1rem;
-  font-family: 'DM Sans', sans-serif; text-align: center;
-  letter-spacing: 0.1em;
-}
-#gate-box button {
-  width: 100%; padding: 11px;
-  background: #8B6914; color: #F5F0E8;
-  border: none; border-radius: 3px; cursor: pointer;
-  font-family: 'DM Sans', sans-serif; font-size: 13px;
-  letter-spacing: 0.1em; text-transform: uppercase;
-}
-#gate-box button:hover { background: #C49A2A; }
-#gate-error { color: #E07070; font-size: 12px; margin-top: 0.5rem; display: none; }
-</style>
-<script>
-// DRAFT REVIEW GATE — remove this script block before going live
-(function() {
-  const PASS = 'erie2025';
-  const KEY = 'holbrook_preview_auth';
-  if (sessionStorage.getItem(KEY) === '1') return;
-  document.addEventListener('DOMContentLoaded', function() {
-    const gate = document.createElement('div');
-    gate.id = 'gate';
-    gate.innerHTML = `
-      <div id="gate-box">
-        <h2>Draft Preview</h2>
-        <p>This site is under construction.<br>Enter the preview password to continue.</p>
-        <input type="password" id="gate-input" placeholder="Password" />
-        <button onclick="checkPass()">Enter</button>
-        <div id="gate-error">Incorrect password</div>
-      </div>`;
-    document.body.appendChild(gate);
-    document.getElementById('gate-input').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') checkPass();
-    });
-    setTimeout(() => document.getElementById('gate-input').focus(), 100);
-  });
-  window.checkPass = function() {
-    if (document.getElementById('gate-input').value === PASS) {
-      sessionStorage.setItem(KEY, '1');
-      document.getElementById('gate').remove();
-    } else {
-      document.getElementById('gate-error').style.display = 'block';
-      document.getElementById('gate-input').value = '';
-      document.getElementById('gate-input').focus();
-    }
-  };
-})();
-</script>
-<style>
 :root {
   --cream: #F5F0E8;
   --dark: #1A1A14;
@@ -959,13 +891,9 @@ footer a { color: var(--accent-light); text-decoration: none; }
 
 <div class="hero">
   <div class="hero-eyebrow">For Sale by Owner · Old Town Erie, Colorado</div>
-  <h1>Five Properties.<br>One Exceptional Block.</h1>
-  <p class="hero-sub">Development-ready lots and a rehab opportunity in the heart of Old Town Erie.<br>All the hard work done, available individually or as a package.</p>
+  <h1>Four Lots.<br>One Exceptional Block.</h1>
+  <p class="hero-sub">Development-ready vacant lots in the heart of Old Town Erie.<br>All the hard work done, available individually or as a package.</p>
   <div class="hero-stats">
-    <div>
-      <span class="hero-stat-num">1</span>
-      <span class="hero-stat-label">Home (rehab)</span>
-    </div>
     <div>
       <span class="hero-stat-num">4</span>
       <span class="hero-stat-label">Vacant lots</span>
@@ -988,21 +916,8 @@ footer a { color: var(--accent-light); text-decoration: none; }
 
   <div class="section-head">
     <div class="section-eyebrow">Available properties</div>
-    <h2>Five properties, one neighborhood</h2>
+    <h2>Four lots, one neighborhood</h2>
     <p>Click any property for full details — lot dimensions, utility status, plans on file, and everything you'd need to evaluate it.</p>
-  </div>
-
-  <!-- Open house banner — auto-hides at 2pm MDT (20:00 UTC) May 2, 2026 -->
-  <div id="open-house-banner" class="open-house-banner">
-    <span class="oh-badge">Open House</span>
-    <div class="oh-main">
-      <div class="oh-title">275 Holbrook Street — Come See It In Person</div>
-      <div class="oh-details">
-        <strong>Saturday, May 2, 2026 · 1:00–2:00 PM</strong> · 275 Holbrook St, Erie CO 80516<br>
-        The gutted house and lot are open for a walk-through. No appointment needed — just show up. Bring your builder, your architect, or your curiosity.
-      </div>
-    </div>
-    <button class="oh-cta" onclick="showPage('contact', document.querySelector('nav a:nth-child(5)'))">Questions? Contact us →</button>
   </div>
 
   <div class="prop-grid" id="prop-grid"></div>
@@ -1014,11 +929,8 @@ footer a { color: var(--accent-light); text-decoration: none; }
     <ul style="font-size:13px;color:var(--mid);line-height:1.9;padding-left:1.25rem;margin:0;">
       <li>Town-approved replat creating three legal lots (recorded 2022)</li>
       <li>JVA-stamped, Town-approved sewer extension engineering for the Anderson lots</li>
-      <li>Full StudioTJOA architectural permit set for 275 Holbrook main house + ADU</li>
-      <li>Lopez Smolens structural engineering (main house remodel and ADU)</li>
-      <li>Asbestos survey and air clearance on file, lead-paint survey, and garage demolition (275)</li>
       <li>Soils reports, drainage reports, improvement surveys, and boundary surveys</li>
-      <li>Paid water/sewer/gas taps on 270 and 275 — a five-figure savings per tap</li>
+      <li>Paid water/sewer/gas taps on 270 Holbrook — a five-figure savings per tap</li>
       <li>Title policies, owner's policies, and closing document files on all parcels</li>
     </ul>
   </div>
@@ -1045,20 +957,6 @@ footer a { color: var(--accent-light); text-decoration: none; }
         </ul>
       </div>
       <div class="package-card">
-        <div class="package-label">For the serious investor</div>
-        <div class="package-name">Full Portfolio</div>
-        <div class="package-price">$1,195,000</div>
-        <div class="package-savings">Save ~$130,000 vs. individual</div>
-        <ul class="package-includes">
-          <li>All 5 properties</li>
-          <li>270 Holbrook + 410 + 420 Anderson</li>
-          <li>250 Holbrook — vacant lot</li>
-          <li>275 Holbrook rehab + ADU opportunity</li>
-          <li>All plans, engineering, and documents transfer</li>
-          <li>Clean exit — take everything</li>
-        </ul>
-      </div>
-      <div class="package-card">
         <div class="package-label">Two-lot opportunity</div>
         <div class="package-name">Anderson Pair</div>
         <div class="package-price">$379,000</div>
@@ -1078,35 +976,11 @@ footer a { color: var(--accent-light); text-decoration: none; }
     <div class="section-head" style="margin-bottom:1.5rem;">
       <div class="section-eyebrow">Location</div>
       <h2>Old Town Erie — Holbrook &amp; Anderson</h2>
-      <p>All five properties sit within a single block in the heart of Old Town Erie — three blocks from Briggs Street, walkable to Coal Creek Park, and 30 minutes from both Denver and Boulder.</p>
+      <p>All four lots sit within a single block in the heart of Old Town Erie — three blocks from Briggs Street, walkable to Coal Creek Park, and 30 minutes from both Denver and Boulder.</p>
     </div>
     <div class="map-embed">
-      <iframe src="https://maps.google.com/maps?q=275+Holbrook+St,+Erie,+CO+80516&z=17&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe src="https://maps.google.com/maps?q=270+Holbrook+St,+Erie,+CO+80516&z=17&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
-  </div>
-
-  <!-- 275 Holbrook architectural drawings -->
-  <div style="margin-top:3rem;">
-    <div class="section-head" style="margin-bottom:1.5rem;">
-      <div class="section-eyebrow">275 Holbrook — Architectural Plans</div>
-      <h2>What it could look like</h2>
-      <p>StudioTJOA designed a full permit-set addition/remodel for the existing structure. These elevations are from the stamped architectural permit set (Rev 1, March 2023) — the same drawings on file with the Town of Erie.</p>
-    </div>
-    <div class="elev-gallery">
-      <div>
-        <img src="/img/275-elevation-east.png" alt="275 Holbrook — East Elevation (Holbrook Street face)" loading="lazy">
-        <div class="elev-label">East elevation — Holbrook Street face</div>
-      </div>
-      <div>
-        <img src="/img/275-elevation-north.png" alt="275 Holbrook — North Elevation" loading="lazy">
-        <div class="elev-label">North elevation</div>
-      </div>
-      <div>
-        <img src="/img/275-elevation-south.png" alt="275 Holbrook — South Elevation" loading="lazy">
-        <div class="elev-label">South elevation</div>
-      </div>
-    </div>
-    <p style="font-size:12px;color:var(--muted);margin-top:0.75rem;">Architectural drawings © StudioTJOA Inc. Reproduced with permission as part of the property listing. Full permit set available for download in the Documents tab.</p>
   </div>
 
 </div>
@@ -1117,24 +991,6 @@ footer a { color: var(--accent-light); text-decoration: none; }
     <div class="section-eyebrow">Due diligence materials</div>
     <h2>Everything collected over years of ownership</h2>
     <p>Engineering plans, architectural drawings, surveys, and environmental reports are available for direct download below. Permit-set documents and sensitive records are available to serious buyers — use the contact form.</p>
-  </div>
-
-  <div style="margin-bottom: 2.5rem;">
-    <div class="section-eyebrow" style="margin-bottom:1rem;">275 Holbrook — Rehab House</div>
-    <div class="docs-grid">
-      <div class="doc-row"><div class="doc-icon plan">📐</div><div><div class="doc-name">TJOA Architectural Permit Set (Rev 1, March 2023)</div><div class="doc-sub">Full permit-set drawings by StudioTJOA Inc. — main house addition/remodel + ADU</div></div><a class="doc-tag download" href="/docs/275-TJOA-Arch-Permit-Set.pdf" target="_blank">↓ PDF</a></div>
-      <div class="doc-row"><div class="doc-icon eng">🏗️</div><div><div class="doc-name">Lopez Smolens Structural Engineering — Main House</div><div class="doc-sub">Stamped structural permit set for remodel</div></div><a class="doc-tag download" href="/docs/275-Lopez-Smolens-Structural.pdf" target="_blank">↓ PDF</a></div>
-      <div class="doc-row"><div class="doc-icon eng">🔧</div><div><div class="doc-name">ADU Structural Engineering (Oct 2022)</div><div class="doc-sub">Lopez Smolens stamped drawings for the ADU</div></div><a class="doc-tag download" href="/docs/275-ADU-Structural-Engineering.pdf" target="_blank">↓ PDF</a></div>
-      <div class="doc-row"><div class="doc-icon plan">🗺️</div><div><div class="doc-name">ADU Site Plan (May 2023)</div><div class="doc-sub">Updated site plan showing ADU placement and sewer routing</div></div><a class="doc-tag download" href="/docs/275-ADU-Site-Plan.pdf" target="_blank">↓ PDF</a></div>
-      <div class="doc-row"><div class="doc-icon eng">⚡</div><div><div class="doc-name">HVAC Manual J Load Calculations — ADU</div><div class="doc-sub">Manual J load calculations with specified equipment</div></div><a class="doc-tag download" href="/docs/275-HVAC-Manual-J-ADU.pdf" target="_blank">↓ PDF</a></div>
-      <div class="doc-row"><div class="doc-icon eng">✅</div><div><div class="doc-name">ADU 2015 IECC Energy Compliance Report</div><div class="doc-sub">Signed energy-code compliance report for the ADU</div></div><a class="doc-tag download" href="/docs/275-ADU-IECC-Compliance.pdf" target="_blank">↓ PDF</a></div>
-      <div class="doc-row"><div class="doc-icon survey">🔬</div><div><div class="doc-name">Soils Report — 275 Holbrook</div><div class="doc-sub">Subsurface investigation / drilldown report (2022)</div></div><a class="doc-tag download" href="/docs/275-Soils-Report.pdf" target="_blank">↓ PDF</a></div>
-      <div class="doc-row"><div class="doc-icon legal">☣️</div><div><div class="doc-name">Asbestos Survey — 275 Holbrook</div><div class="doc-sub">Pre-demo asbestos survey by certified inspector (June 2022)</div></div><a class="doc-tag download" href="/docs/275-Asbestos-Survey.pdf" target="_blank">↓ PDF</a></div>
-      <div class="doc-row"><div class="doc-icon legal">☣️</div><div><div class="doc-name">Asbestos Air Clearance Report — 275 Holbrook</div><div class="doc-sub">Air clearance test results on file (2022)</div></div><a class="doc-tag download" href="/docs/275-Asbestos-Air-Clearance.pdf" target="_blank">↓ PDF</a></div>
-      <div class="doc-row"><div class="doc-icon legal">☣️</div><div><div class="doc-name">NFACM Asbestos Waste Manifest</div><div class="doc-sub">Non-friable asbestos-containing material disposal record</div></div><a class="doc-tag download" href="/docs/275-Asbestos-Waste-Manifest.pdf" target="_blank">↓ PDF</a></div>
-      <div class="doc-row"><div class="doc-icon legal">🧪</div><div><div class="doc-name">Lead Paint Report — 275 Holbrook</div><div class="doc-sub">Pre-demo lead-based paint inspection (June 2022)</div></div><a class="doc-tag download" href="/docs/275-Lead-Paint-Report.pdf" target="_blank">↓ PDF</a></div>
-      <div class="doc-row"><div class="doc-icon legal">🔨</div><div><div class="doc-name">Garage Demolition Permit Packet</div><div class="doc-sub">Accepted permit, application, narrative, and closed permit card</div></div><span class="doc-tag available">Available</span></div>
-    </div>
   </div>
 
   <div style="margin-bottom: 2.5rem;">
@@ -1175,16 +1031,6 @@ footer a { color: var(--accent-light); text-decoration: none; }
   </div>
 
   <div class="util-grid">
-    <div class="util-card">
-      <div class="util-card-head">275 Holbrook — Rehab House</div>
-      <div class="util-row"><span class="util-key">Water</span><span class="util-val status-yes">✓ Legal tap in place</span></div>
-      <div class="util-row"><span class="util-key">Sewer</span><span class="util-val status-yes">✓ Legal tap in place</span></div>
-      <div class="util-row"><span class="util-key">Gas</span><span class="util-val status-yes">✓ Legal tap in place</span></div>
-      <div class="util-row"><span class="util-key">Electric</span><span class="util-val status-yes">✓ Available at street</span></div>
-      <div class="util-row"><span class="util-key">Frontage</span><span class="util-val">Holbrook Street</span></div>
-      <div class="util-row"><span class="util-key">Zoning</span><span class="util-val">OTR</span></div>
-      <div class="util-row"><span class="util-key">HOA</span><span class="util-val status-yes">✓ None</span></div>
-    </div>
     <div class="util-card">
       <div class="util-card-head">270 Holbrook — Vacant Lot</div>
       <div class="util-row"><span class="util-key">Water</span><span class="util-val status-yes">✓ Paid tap — ready to connect</span></div>
@@ -1247,7 +1093,7 @@ footer a { color: var(--accent-light); text-decoration: none; }
     <strong>Town of Erie tap fees (2025 rates — 3/4" tap, typical single-family):</strong><br>
     Water Tap: <strong>$17,290</strong> &nbsp;·&nbsp; Wastewater Tap: <strong>$8,860</strong> &nbsp;·&nbsp; Water Dedication Fee: <strong>$31,400</strong><br>
     <strong>Combined: $57,550</strong> for a standard single-family connection. These are one-time fees paid at permit time. See the full fee schedule (all tap sizes) at <a href="https://www.erieco.gov/2475/Fees-Rates-Roundtable" target="_blank" style="color:var(--blue);text-decoration:underline;">erieco.gov → Fees &amp; Rates</a>.<br>
-    At <strong>275 Holbrook and 270 Holbrook</strong>, water and sewer taps are already paid and in place — this cost is behind you on those two properties.
+    At <strong>270 Holbrook</strong>, water and sewer taps are already paid and in place — this cost is behind you on that lot.
   </div>
 </div>
 
@@ -1308,14 +1154,12 @@ footer a { color: var(--accent-light); text-decoration: none; }
           <label>Property of interest</label>
           <select id="property" name="property">
             <option value="">Select...</option>
-            <option>275 Holbrook — Rehab House ($399,000)</option>
             <option>270 Holbrook — Vacant Lot ($289,000)</option>
             <option>410 Anderson — Vacant Lot ($199,000)</option>
             <option>420 Anderson — Vacant Lot ($199,000)</option>
             <option>250 Holbrook — Vacant Lot ($239,000)</option>
             <option>Anderson Block Bundle — 270 + 410 + 420 ($625,000)</option>
             <option>Anderson Pair — 410 + 420 ($379,000)</option>
-            <option>Full Portfolio — All 5 properties ($1,195,000)</option>
             <option>Multiple / not sure yet</option>
           </select>
         </div>
@@ -1357,44 +1201,6 @@ Erie, Colorado 80516 &nbsp;|&nbsp; OTR Zoning &nbsp;|&nbsp; St. Vrain Valley Sch
 
 <script>
 const props = [
-  {
-    id: 'p275',
-    address: '275 Holbrook Street',
-    name: 'Gut-Rehab House',
-    price: '$399,000',
-    type: 'rehab',
-    featured: true,
-    tagline: 'Standing structure, gutted to the studs — bring your vision.',
-    desc: 'This is the rare Old Town Erie opportunity that takes less imagination than most: the structure is standing, the hard demo work is complete, and every professional needed to take it to permit is already in your files. The original house at 275 Holbrook has been gutted to the studs. The garage has been demolished under a closed Town permit. An asbestos survey was completed and an air clearance report is on file; a pre-demo lead-paint report is also on file. What remains is a solid shell with legal water, sewer, and gas taps already in place — on a street where recent finished homes have sold in the $475,000–$538,000 range.\n\nStudioTJOA designed a full architectural permit set for a 3-bedroom, 3-bath addition/remodel — 1,525 sq ft above grade (1,255 sq ft existing retained plus 270 sq ft of new addition, with 250 sq ft of existing footprint demolished) plus a 476 sq ft basement, totaling roughly 2,000 sq ft of conditioned space in the main house. Lopez Smolens completed the structural engineering. A full HVAC Manual J load calculation with specified equipment is on file. A CDS civil grading plan and an IECC RESCheck energy-compliance report round out the permit package. All of these transfer with the property.\n\nThe ADU opportunity is equally compelling. A separate ADU structure (879 sq ft conditioned) has been fully designed, structurally engineered, and submitted for permit with its own signed 2015-IECC compliance report. The property has dual sewer routing — front connection to Holbrook Street for the main house, rear connection for the ADU. The ADU design was adapted from a previously permitted project, which accelerates Town review.',
-    facts: [
-      { label: 'Legal description', val: 'ERI 24565-B L23-24 BLK19' },
-      { label: 'Owner', val: 'Rockton 275 Holbrook LLC' },
-      { label: 'Lot size', val: 'Single parcel — see survey' },
-      { label: 'Zoning', val: 'OTR' },
-      { label: 'Water tap', val: '✓ In place' },
-      { label: 'Sewer tap', val: '✓ In place (dual routing)' },
-      { label: 'Gas tap', val: '✓ In place' },
-      { label: 'Frontage', val: 'Holbrook Street' },
-      { label: 'Main house plan', val: '3BR / 3BA — ~2,000 sf' },
-      { label: 'ADU plan', val: '879 sf conditioned' },
-      { label: 'Architect', val: 'StudioTJOA Inc.' },
-      { label: 'Structural eng.', val: 'Lopez Smolens' },
-      { label: 'Civil / grading', val: 'CDS (March 2023)' },
-      { label: 'Asbestos', val: 'Surveyed; air clearance on file' },
-      { label: 'Lead paint', val: 'Pre-demo report on file' },
-      { label: 'Garage', val: 'Demolished under permit' },
-      { label: 'Weld Co. acct', val: '<a href="https://propertyreport.weld.gov/?account=R5776686" target="_blank">R5776686</a>' },
-      { label: 'Est. property tax', val: '~$2,145/yr (Weld Co. 2026 est.)' },
-    ],
-    docs: ['TJOA arch permit set (Rev 1)', 'Lopez Smolens structural plans', 'ADU full plan set', 'ADU structural engineering', 'HVAC Manual J load calculations', 'IECC / RESCheck energy compliance', 'ADU site plan', 'Soils report', 'Improvement survey', 'Asbestos survey, abatement & clearance', 'Lead paint report', 'Garage demolition permit packet', 'Grading plan (CDS)', 'Tax certificate', 'Title policy & closing file'],
-    chips: ['Legal taps in place', 'TJOA permit plans', 'ADU designed', 'Asbestos survey & air clearance'],
-    headerClass: 'rehab-style',
-    badgeClass: 'badge-rehab',
-    badgeLabel: 'Rehab Opportunity',
-    stat1: '~2,000', stat1l: 'Sq Ft planned',
-    stat2: '879 sf', stat2l: 'ADU planned',
-    stat3: 'OTR', stat3l: 'Zoning',
-  },
   {
     id: 'p270',
     address: '270 Holbrook Street',
@@ -1531,26 +1337,21 @@ const props = [
 ];
 
 const faqs = [
-  { cat: 'The basics', q: 'Are these lots buildable today?', a: 'Yes — all five properties are zoned OTR (Old Town Residential) in the Town of Erie and permit single-family residential construction. 270 Holbrook has paid taps ready to connect. 275 Holbrook already has legal taps in place. The Anderson lots need a sewer extension, but the engineering is done and Town-approved. 250 Holbrook needs utility taps from Holbrook Street. None of these require rezoning or subdivision approval — the hard entitlement work is complete.' },
-  { cat: 'The basics', q: 'What is OTR zoning and what can I build?', a: 'OTR stands for Old Town Residential — it\'s the Town of Erie\'s zoning designation for the historic downtown residential area. It permits single-family homes with ADUs (accessory dwelling units). The replat narrative I submitted to the Town described primary homes of 1,500–1,800 sq ft (3BR/2BA) with ADUs on each of the three subdivision lots. 275 Holbrook has a designed addition of ~2,000 sq ft with a separate 879 sq ft ADU. For specific setbacks, height limits, and FAR, contact the Town of Erie planning department directly — rules can change.' },
-  { cat: 'The basics', q: 'Is there an HOA on any of these properties?', a: 'No HOA on any of the five properties.' },
+  { cat: 'The basics', q: 'Are these lots buildable today?', a: 'Yes — all four lots are zoned OTR (Old Town Residential) in the Town of Erie and permit single-family residential construction. 270 Holbrook has paid taps ready to connect. The Anderson lots need a sewer extension, but the engineering is done and Town-approved. 250 Holbrook needs utility taps from Holbrook Street. None of these require rezoning or subdivision approval — the hard entitlement work is complete.' },
+  { cat: 'The basics', q: 'What is OTR zoning and what can I build?', a: 'OTR stands for Old Town Residential — it\'s the Town of Erie\'s zoning designation for the historic downtown residential area. It permits single-family homes with ADUs (accessory dwelling units). The replat narrative I submitted to the Town described primary homes of 1,500–1,800 sq ft (3BR/2BA) with ADUs on each of the three subdivision lots. For specific setbacks, height limits, and FAR, contact the Town of Erie planning department directly — rules can change.' },
+  { cat: 'The basics', q: 'Is there an HOA on any of these properties?', a: 'No HOA on any of the four lots.' },
   { cat: 'The basics', q: 'What school district serves these properties?', a: 'St. Vrain Valley RE-1J school district.' },
   { cat: 'Sewer & utilities', q: 'What\'s the story with the sewer extension on the Anderson lots?', a: 'The existing sewer main runs in Holbrook Street. To serve 410 and 420 Anderson, it needs to be extended up Anderson Street — 192 linear feet of 8" PVC pipe, two manholes, and a connection to the existing main. This work was fully engineered by JVA Inc. (Boulder, CO), the plans were stamped by a licensed civil engineer, and the Town of Erie approved them. The engineer\'s opinion of probable construction cost (Oct 2021) was $135,100. A contractor bid from Randy Kneebone Excavating came in at ~$130,000 for the full extension serving both lots. The physical installation has not been done — that\'s a buyer cost. But the engineering is finished, approved, and transfers with the property.' },
-  { cat: 'Sewer & utilities', q: 'What does "paid tap" mean on 270 Holbrook and 275 Holbrook?', a: 'A utility tap fee is what you pay the Town or utility provider to connect a new property to the water or sewer system. These fees can be substantial — often $10,000–$30,000 or more per tap depending on the utility. On 270 Holbrook and 275 Holbrook, the water, sewer, and gas tap fees have already been paid. The connections exist and are ready to be activated — a builder doesn\'t need to purchase new tap rights, just run the service line from the lot to the existing tap.' },
+  { cat: 'Sewer & utilities', q: 'What does "paid tap" mean on 270 Holbrook?', a: 'A utility tap fee is what you pay the Town or utility provider to connect a new property to the water or sewer system. These fees can be substantial — often $10,000–$30,000 or more per tap depending on the utility. On 270 Holbrook, the water, sewer, and gas tap fees have already been paid. The connections exist and are ready to be activated — a builder doesn\'t need to purchase new tap rights, just run the service line from the lot to the existing tap.' },
   { cat: 'Sewer & utilities', q: 'Who provides water and sewer in Old Town Erie?', a: 'The Town of Erie provides water and sewer service in this area. Their utility contact is 645 Holbrook St, Erie CO 80516, phone 303-926-2870, website erieco.gov.' },
-  { cat: 'Sewer & utilities', q: 'How does the sewer work at 275 Holbrook with an ADU?', a: '275 Holbrook has a legal sewer tap connected to the main in Holbrook Street. The architectural plans show dual sewer routing: the main house connects to the front (Holbrook Street) sewer, and the ADU at the rear of the property connects via a rear sewer line. This dual-routing setup is what makes the back ADU viable without running a long interior line through the main house.' },
-  { cat: 'The plans & engineering', q: 'Can I see the TJOA plans for 275 Holbrook?', a: 'Yes, to verified serious buyers. The full StudioTJOA architectural permit set (Rev 1, March 2023) includes floor plans, elevations, sections, and details for both the main house remodel/addition and the ADU. Lopez Smolens completed the structural engineering for both the main-house remodel and the ADU. HVAC Manual J load calculations were performed for both the main house and the ADU, with specified equipment listed. CDS completed the civil grading plan. An IECC / RESCheck energy-compliance report and a signed 2015-IECC compliance report for the ADU are also on file. All of these transfer with the property. Use the contact form to request them.' },
-  { cat: 'The plans & engineering', q: 'Are the plans permit-ready or just schematics?', a: 'For 275 Holbrook, the TJOA plans are a full permit set — meaning they were prepared at a level of detail suitable for permit submission. A permit application was filed with the Town of Erie in January 2023. Whether that permit is still active or needs re-filing is something to confirm with the Town directly — permit status can expire. The plans themselves, being a stamped permit set, are the expensive and time-consuming part. A buyer can re-submit them or modify them with TJOA if needed.' },
-  { cat: 'The plans & engineering', q: 'What is included in the soils reports?', a: 'Soils reports (subsurface investigation reports) were completed for both the 270 Holbrook subdivision and 275 Holbrook. These reports characterize the soil conditions, bearing capacity, and any special foundation considerations for the site. They\'re required by most engineers before designing foundations and are available to serious buyers.' },
-  { cat: 'Buying & offers', q: 'Can I buy just one Anderson lot?', a: 'Yes, each of the five properties can be purchased individually. The catch with a single Anderson lot is that you\'d bear the full cost of the sewer extension (~$130K based on the 2021 bid) rather than splitting it with a second lot buyer. That\'s still reasonable given you\'re getting a buildable Old Town lot with all the engineering done, but it\'s worth factoring into your analysis. Package pricing is available for 410 + 420 together ($379,000) or all three subdivision lots ($625,000).' },
-  { cat: 'Buying & offers', q: 'Can I buy all five properties?', a: 'Yes — the full portfolio package is $1,195,000 for all five properties across three LLCs plus the personally held 250 Holbrook lot. This requires separate closings for each LLC-owned property (Rockton 275 Holbrook LLC, Rockton 270 Holbrook LLC) plus the personal lot. All plans, engineering documents, and records transfer with their respective properties.' },
+  { cat: 'The plans & engineering', q: 'What is included in the soils reports?', a: 'Soils reports (subsurface investigation reports) were completed for the 270 Holbrook subdivision (270 Holbrook, 410 and 420 Anderson). These reports characterize the soil conditions, bearing capacity, and any special foundation considerations for the site. They\'re required by most engineers before designing foundations and are available to serious buyers.' },
+  { cat: 'Buying & offers', q: 'Can I buy just one Anderson lot?', a: 'Yes, each of the four lots can be purchased individually. The catch with a single Anderson lot is that you\'d bear the full cost of the sewer extension (~$130K based on the 2021 bid) rather than splitting it with a second lot buyer. That\'s still reasonable given you\'re getting a buildable Old Town lot with all the engineering done, but it\'s worth factoring into your analysis. Package pricing is available for 410 + 420 together ($379,000) or all three subdivision lots ($625,000).' },
+  { cat: 'Buying & offers', q: 'Can I buy all four lots?', a: 'Yes — the three subdivision lots (270 Holbrook, 410 and 420 Anderson) can be combined with 250 Holbrook. Use the contact form to discuss package pricing for all four. This requires a closing for the LLC-owned lots (Rockton 270 Holbrook LLC) plus a separate closing for the personally held 250 Holbrook lot. All plans, engineering documents, and records transfer with their respective properties.' },
   { cat: 'Buying & offers', q: 'Do you pay buyer\'s agent commissions?', a: 'Agents who work for you deserve to be paid for the work they do on your behalf — that\'s completely reasonable. Because this is a For Sale By Owner listing, there\'s no listing agent and no commission built into the seller\'s side. If you\'d like your agent to be compensated (and they should be, if they\'ve been helping you), simply include their commission in the offer price you submit, so they\'re taken care of from your side of the transaction.' },
   { cat: 'Buying & offers', q: 'I\'m working with a buyer\'s agent. How does that work?', a: 'Buyer\'s agents are absolutely welcome here. Since there\'s no listing agent, there\'s no seller-side commission — so if your agent has been doing the legwork for you, please include their compensation in your offer price. For example, if you\'re offering $200,000 and your agent earns 3%, submit your offer at $206,000 so the full amount is reflected. Your agent will walk you through the mechanics — just make sure the number you bring covers everyone on your team.' },
-  { cat: 'Buying & offers', q: 'What does "as-is" mean for 275 Holbrook?', a: 'The property is sold in its current condition — gutted to the studs, garage demolished under permit, asbestos surveyed with air clearance on file, and lead-based paint surveyed pre-demo. The seller will not make repairs or improvements. The value in 275 Holbrook is the paid taps, the completed demolition and environmental work, and the plans and engineering that transfer with it — not the physical structure. A buyer should inspect and price accordingly.' },
-  { cat: 'Buying & offers', q: 'What about the lead-paint and asbestos history at 275 Holbrook?', a: 'Both were documented before the structure was opened up. An asbestos survey was completed by a certified inspector and an air clearance report is on file, along with the NFACM (non-friable asbestos-containing material) waste manifest. A pre-demo lead-based paint inspection was also completed. All of this documentation transfers with the property — having a clean environmental file already in hand on a structure of this age is genuinely valuable and saves a buyer time and money.' },
-  { cat: 'Buying & offers', q: 'How does the offer process work?', a: 'Use the contact form to send your offer terms (price, financing, contingencies, target close date) or attach a signed Colorado Contract to Buy and Sell. I read every inquiry myself and respond within 24 hours. There is no listing agent, no offer-deadline games, and no "highest and best" round — terms are negotiated directly. Closings run through a title company of mutual choosing; LLC-held parcels (270, 275, and the Anderson lots) close as entity sales, and 250 closes as a personal sale.' },
-  { cat: 'Buying & offers', q: 'Can I walk the properties before making an offer?', a: 'Yes. Use the contact form to schedule a site visit. The lots are open and easy to walk. 275 Holbrook (the gutted house) is locked and requires the owner present — well worth the visit, since seeing the structural condition first-hand is much more useful than photos.' },
-  { cat: 'Buying & offers', q: 'What are property taxes on these lots?', a: 'Vacant lots in Colorado are assessed at land value only, which typically means low annual taxes compared to improved properties. Exact current tax amounts are available through the Boulder County and Weld County assessors\' offices (275 Holbrook is in Weld County; 250 and 270/410/420 are in Boulder County/Town of Erie jurisdiction). Tax amounts will reassess based on the sale price at time of purchase.' },
+  { cat: 'Buying & offers', q: 'How does the offer process work?', a: 'Use the contact form to send your offer terms (price, financing, contingencies, target close date) or attach a signed Colorado Contract to Buy and Sell. I read every inquiry myself and respond within 24 hours. There is no listing agent, no offer-deadline games, and no "highest and best" round — terms are negotiated directly. Closings run through a title company of mutual choosing; LLC-held parcels (270 Holbrook and the Anderson lots) close as entity sales, and 250 closes as a personal sale.' },
+  { cat: 'Buying & offers', q: 'Can I walk the properties before making an offer?', a: 'Yes. Use the contact form to schedule a site visit. The lots are open and easy to walk.' },
+  { cat: 'Buying & offers', q: 'What are property taxes on these lots?', a: 'Vacant lots in Colorado are assessed at land value only, which typically means low annual taxes compared to improved properties. Exact current tax amounts are available through the Boulder County and Weld County assessors\' offices. Tax amounts will reassess based on the sale price at time of purchase.' },
   { cat: 'The neighborhood', q: 'What is Old Town Erie actually like?', a: 'Old Town Erie is the historic core of Erie, Colorado — the part of town that predates the subdivision boom. Briggs Street is the main commercial corridor, with restaurants, breweries, coffee shops, boutiques, and the Erie Farmers Market (Thursdays in season). Coal Creek Park is nearby with walking trails, a splash pad, and an ice rink. The Ballpark at Erie hosts community events. It\'s a genuinely walkable neighborhood — rare in suburban Colorado — which is exactly why these lots have development potential. Erie sits roughly 30 minutes from both Denver and Boulder.' },
   { cat: 'The neighborhood', q: 'What are comparable finished homes selling for nearby?', a: 'Recent sales on the same streets: 285 Holbrook St (2BR/2BA, 1,030 sq ft) sold for $500,000 in August 2023. 305 Anderson St (4BR/2BA, 1,809 sq ft) sold for $475,000 in January 2024. 275 Pierce St (4BR, 1,622 sq ft) sold for $538,000 in August 2025. These numbers establish what a completed Old Town home commands. A new build on any of these lots with the ADU income potential could perform well above those comps.' },
 ];
